@@ -1,10 +1,16 @@
 # atlas-084-ai-improviser-plugin
 
-Markov-chain MIDI improviser effect
+**Chain response** · Generate variations from a MIDI performance.
+
+![Atlas 084 Chain response CLAP editor with Memory, Range, Seed and Gate controls](docs/screenshot.png)
+
+[More in MIDI and tuning](https://github.com/offlineartisan/gedk-atlas#midi-and-tuning) · [Browse all 150 plugins](https://github.com/offlineartisan/gedk-atlas)
 
 ## Background
 
 Built from [yeeking/ai-improviser-plugin](https://github.com/yeeking/ai-improviser-plugin) (MIT) as a real-time stereo CLAP plugin (Sampler / MIDI / Utility) with an embedded software-rendered Arcade Phosphor UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
+
+Upstream project description — Markov-chain MIDI improviser effect
 
 ## Download (Linux & macOS CLAP)
 
