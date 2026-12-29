@@ -2,13 +2,13 @@
 
 **Chain response** · Generate variations from a MIDI performance.
 
-![Atlas 084 Chain response CLAP editor with Memory, Range, Seed and Gate controls](docs/screenshot.png)
+![Atlas 084 Chain response Split-Flap CLAP editor with Memory, Range, Seed and Gate controls](docs/screenshot.png)
 
 [More in MIDI and tuning](https://github.com/offlineartisan/gedk-atlas#midi-and-tuning) · [Browse all 150 plugins](https://github.com/offlineartisan/gedk-atlas)
 
 ## Background
 
-Built from [yeeking/ai-improviser-plugin](https://github.com/yeeking/ai-improviser-plugin) (MIT) as a real-time stereo CLAP plugin (Sampler / MIDI / Utility) with an embedded software-rendered Arcade Phosphor UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
+Built from [yeeking/ai-improviser-plugin](https://github.com/yeeking/ai-improviser-plugin) (MIT) as a real-time stereo CLAP plugin (Sampler / MIDI / Utility) with an embedded software-rendered Split-Flap UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
 
 Upstream project description — Markov-chain MIDI improviser effect
 
@@ -19,16 +19,20 @@ Prebuilt CLAP binaries are published on the [Releases](https://github.com/offlin
 - **Linux (`x86_64`)**: `atlas-084-ai-improviser-plugin-linux-x86_64.clap.tar.gz` — extract `atlas-084-ai-improviser-plugin.clap` to `~/.clap/`
 - **macOS (`arm64`)**: `atlas-084-ai-improviser-plugin-macos-arm64.clap.tar.gz` — extract `atlas-084-ai-improviser-plugin.clap` bundle to `~/Library/Audio/Plug-Ins/CLAP/`
 
+## Editor
+
+The **Split-Flap** panel uses GEDK’s native controls. Drag vertically to adjust a macro, hold Shift for finer changes, scroll to step, or right-click to restore its default.
+
 ## Build from Source
 
-Requires Rust (edition 2024) and [GEDK](https://github.com/offlineartisan/gedk):
+Use Rust 1.95+ and the [Atlas build kit](https://github.com/offlineartisan/gedk-atlas/tree/6544bfecb5038a3be0ee7e4e5ea670ba800785c5/build-kit) for the matching GEDK controls, DSP and fonts. From this checkout, run
 
 ```bash
-ATLAS_DEVICE_ID=84 cargo build --release --no-default-features --features clap
+git clone --depth 1 https://github.com/offlineartisan/gedk-atlas.git ../gedk-atlas
+bash ../gedk-atlas/build-kit/build.sh .
 ```
 
-On Linux, copy `target/release/libatlas_084_ai_improviser_plugin.so` to `atlas-084-ai-improviser-plugin.clap`.
-On macOS, package `target/release/libatlas_084_ai_improviser_plugin.dylib` into `atlas-084-ai-improviser-plugin.clap/Contents/MacOS/atlas-084-ai-improviser-plugin`.
+The native CLAP file or Apple Silicon bundle is written to `dist/`. Mac builds are ad hoc signed.
 
 ## Built With
 
